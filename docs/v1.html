@@ -34,11 +34,11 @@ th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94
 <div class="crumb"><a href="index.html">&larr; Rehab-NF トップ</a></div>
 <h1>V1 正常動作の密度</h1>
 <p class="sub">p(運動特徴 | 種目) を健常者で学習。関節角のROM/ばらつきの正常分布を Flow が捉える。</p>
-<div class="kpis"><div class="kpi"><b>1.173</b><span>Flow NLL</span></div><div class="kpi"><b>30.129</b><span>対角ガウスNLL</span></div><div class="kpi"><b>11.21</b><span>全共分散ガウスNLL</span></div><div class="kpi"><b>22</b><span>特徴次元</span></div></div>
+<div class="kpis"><div class="kpi"><b>1.173</b><span>Flow NLL（負の対数尤度・低いほど当てはまり良／nats）</span></div><div class="kpi"><b>30.129</b><span>対角ガウスNLL（同基準の対照・値が大きい＝当てはまり劣）</span></div><div class="kpi"><b>11.21</b><span>全共分散ガウスNLL（同上の対照）</span></div><div class="kpi"><b>22</b><span>特徴次元</span></div></div>
 <section><h2>1. このデータは何か</h2>KIMORE の健常者（Expert/NotExpert）のスケルトンから、7関節角の<b>ROM・std・角速度std</b>と<b>動作時間</b>＝22次元を運動特徴に。</section>
 <section><h2>2. 何を・どう学習したか</h2>条件付き NSF <code>p(運動特徴 | 種目)</code> を<b>健常者のみ</b>で学習。比較に対角ガウス・全共分散ガウス。held-out は学習に使っていない健常被験者。</section>
-<section><h2>3. 結果</h2>held-out NLL は <b>対角ガウス 30.13 / 全共分散 11.21 → Flow 1.17</b>。関節角特徴は種目ごとに非ガウス・多峰（左右差・戦略差）で、Flow が当てはまりで勝つ。
-<figure><img src="figures/v1_density.png" alt="健常held-outのNLL比較（低いほど良い）。Flowがガウス系を下回る。"><figcaption>健常held-outのNLL比較（低いほど良い）。Flowがガウス系を下回る。</figcaption></figure></section>
+<section><h2>3. 結果</h2>held-out NLL は <b>対角ガウス 30.13 / 全共分散 11.21 → Flow 1.17</b>。関節角特徴は種目ごとに非ガウス・多峰（左右差・戦略差）で、Flow の方が当てはまりが良い（NLLが低い）。
+<figure><img src="figures/v1_density.png" alt="健常held-outのNLL比較（低いほど良い）。Flowのガウス系より低いNLL。"><figcaption>健常held-outのNLL比較（NLLは低いほど当てはまり良）。Flow のNLLはガウス系より低い。</figcaption></figure></section>
 <section><h2>4. 図の見方</h2>棒が低いほど正常動作をよく表せている。Flowがガウスより低い＝関節角の分布が単純な楕円でなく、Flowの柔軟な密度が要る。</section>
 <section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと</b>：健常なリハビリ動作の『普通』は非ガウスで、条件付きNFが種目ごとにその密度を学べる。<br><b>なぜNFか</b>：この後の<b>サプライズ＝−log p</b>を出すには厳密尤度が要る（GAN不可）。低次元連続なのでNFの土俵。<br><b>使い道</b>：正常動作の基準分布。次ページで異常検出に使う。<br><b>正直な限界</b>：特徴は角度のROM/stdに要約＝時間構造は落としている。</div></section>
 <p class="sub" style="margin-top:2rem">条件付き Normalizing Flow（zuko NSF）で自動生成。

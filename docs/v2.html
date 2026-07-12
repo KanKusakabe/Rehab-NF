@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V2 サプライズ = 運動障害の検出（本命） · Rehab-NF</title>
+<title>V2 サプライズ = 運動障害の検出 · Rehab-NF</title>
 <style>
 :root{--acc:#c2410c;--acc2:#d97757;--ink:#222;--mut:#666;--bg:#faf8f5}
 *{box-sizing:border-box}
@@ -32,15 +32,16 @@ th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94
 .badge.hold{background:#fdeecd;color:#8a5a00}
 </style></head><body>
 <div class="crumb"><a href="index.html">&larr; Rehab-NF トップ</a></div>
-<h1>V2 サプライズ = 運動障害の検出（本命）</h1>
-<p class="sub">健常で学んだ密度のサプライズは、運動麻痺(脳卒中)を検出し、キネマティクスに出ない腰痛は検出しない。臨床的に筋の通った妥当性。</p>
-<div class="kpis"><div class="kpi"><b>0.545</b><span>健常vs患者 AUC</span></div><div class="kpi"><b>0.653</b><span>脳卒中AUC</span></div><div class="kpi"><b>0.487</b><span>腰痛AUC</span></div><div class="kpi"><b>-0.57</b><span>健常(Expert)</span></div><div class="kpi"><b>2.23</b><span>健常(NotExpert)</span></div><div class="kpi"><b>10.52</b><span>患者(Stroke)</span></div></div>
+<h1>V2 サプライズ = 運動障害の検出</h1>
+<p class="sub">健常で学んだ密度のサプライズは、運動麻痺(脳卒中)を検出し、キネマティクスに出ない腰痛は検出しない。臨床像と整合する挙動。</p>
+<p class="interp" style="margin:1rem 0"><b>指標の読み方</b>：<b>AUC</b>＝群を分離できるかの指標で <b>0.5＝偶然・1.0＝完全分離</b>（0.5未満はその特徴では分離できていない）。<b>平均サプライズ</b>＝各動作の <code>−log p</code>（単位 nats）の群平均で、<b>高いほど正常密度から外れている＝異常</b>（負値は正常域より密度が高いことを表す相対値）。</p>
+<div class="kpis"><div class="kpi"><b>0.545</b><span>健常vs患者 AUC（0.5=偶然・≒偶然と同程度）</span></div><div class="kpi"><b>0.653</b><span>脳卒中 AUC（0.5=偶然/1=完全）</span></div><div class="kpi"><b>0.487</b><span>腰痛 AUC（0.5=偶然・0.49はほぼ偶然＝角度に出ない）</span></div><div class="kpi"><b>-0.57</b><span>平均サプライズ・健常(Expert)（nats・高い=異常）</span></div><div class="kpi"><b>2.23</b><span>平均サプライズ・健常(NotExpert)（同上）</span></div><div class="kpi"><b>10.52</b><span>平均サプライズ・患者(Stroke)（同上）</span></div></div>
 <section><h2>1. このデータは何か</h2>V1で学習した健常密度を使い、<b>学習に使っていない健常者</b>と<b>患者群</b>のサプライズを比較。</section>
 <section><h2>2. 何を・どう学習したか</h2>各動作の <b>SURPRISE=−log p(動作|種目)</b> を計算。健常held-out vs 患者を分離できるかを<b>AUC</b>で評価。健常(Expert/NotExpert)・患者3群（腰痛/パーキンソン/脳卒中）で分解。</section>
-<section><h2>3. 結果</h2>サプライズは<b>臨床的重症度に沿って単調増加</b>（Expert < NotExpert < 患者）。病型で分けると<b>脳卒中 AUC=0.65</b>（運動麻痺→動きに出る＝検出できる）に対し、<b>腰痛 AUC=0.49</b>（痛みで角度には出にくい＝検出されないのが妥当）。二値の健常vs全患者は 0.55＝非熟練健常が患者と重なるため中程度。『検出すべき運動障害を検出し、キネマティクスに現れない障害は検出しない』という筋の通った挙動。
+<section><h2>3. 結果</h2>サプライズは<b>臨床的重症度に沿って単調増加</b>（Expert < NotExpert < 患者）。病型で分けると<b>脳卒中 AUC=0.65</b>（偶然0.5を上回り、運動麻痺→動きに出る＝ある程度検出できる）に対し、<b>腰痛 AUC=0.49</b>（偶然0.5をわずかに下回る＝この角度特徴では検出できない。痛みは角度には出にくいため）。二値の健常vs全患者は 0.55＝偶然（0.5）に近い水準で、非熟練健常が患者と重なるため分離は弱い。『検出すべき運動障害には反応し、キネマティクスに現れない障害には反応しない』という臨床像と整合した挙動。
 <figure><img src="figures/v2_surprise_auc.png" alt="左:群別サプライズ（重症度の勾配）。中:病型別AUC（脳卒中が高い）。右:種目別AUC。"><figcaption>左:群別サプライズ（重症度の勾配）。中:病型別AUC（脳卒中が高い）。右:種目別AUC。</figcaption></figure></section>
 <section><h2>4. 図の見方</h2><b>左バイオリン</b>：左から右へサプライズが上がる＝重症度の勾配。<br><b>中央棒</b>：脳卒中(運動麻痺)は健常と分離できる。腰痛は0.5付近＝角度特徴には出ない。<br><b>右棒</b>：一部の種目(例E009)は患者をよく当てる。</section>
-<section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと</b>：健常のみで学んだ密度の<b>サプライズが臨床像と整合</b>する―運動麻痺(脳卒中)は高サプライズ、痛み主体(腰痛)は健常並み。『サプライズ＝運動キネマティクスの逸脱』の妥当性が臨床GTで裏づく。<br><b>なぜNFか</b>：患者データを一切使わず健常だけから異常を出せる（未知異常に開かれる）。厳密尤度が要るのでNF。<br><b>使い道</b>：在宅リハビリの運動障害スクリーニング、回復の連続モニタ。<br><b>正直な限界</b>：群のpathology対応は被験者数から推定。特徴は角度のROM/std/滑らかさに要約＝時間構造は落とす。連続臨床スコアは本zip非同梱。</div></section>
+<section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと</b>：健常のみで学んだ密度の<b>サプライズが臨床像と整合</b>する―運動麻痺(脳卒中)は高サプライズ、痛み主体(腰痛)は健常並み。『サプライズ＝運動キネマティクスの逸脱』の妥当性が臨床GTで裏づく。<br><b>なぜNFか</b>：患者データを一切使わず健常だけから異常を出せる（未知異常に開かれる）。厳密尤度が要るのでNF。<br><b>使い道</b>：在宅リハビリの運動障害スクリーニング、回復の連続モニタ。<br><b>正直な限界</b>：群のpathology対応は被験者数から推定。特徴は角度のROM/std/滑らかさに要約＝時間構造は落とす。連続臨床スコア（理学療法士採点）は本データセットに未同梱で、本検証は群ラベルに基づく。</div></section>
 <p class="sub" style="margin-top:2rem">条件付き Normalizing Flow（zuko NSF）で自動生成。
 NF×生活データ探索シリーズの一部。</p>
 </body></html>

@@ -34,10 +34,10 @@ th,td{border:1px solid #e5e5e5;padding:.4rem .6rem;text-align:left;font-size:.94
 <div class="crumb"><a href="index.html">&larr; Rehab-NF トップ</a></div>
 <h1>V3 反実生成 = コーチング</h1>
 <p class="sub">患者の動作に対し、同じ種目の『健常な手本』を生成して重ね、正常域を外れた関節を指す。</p>
-<div class="kpis"><div class="kpi"><b>5</b><span>逸脱関節数</span></div><div class="kpi"><b>E009</b><span>対象種目</span></div><div class="kpi"><b>600</b><span>生成サンプル</span></div></div>
+<div class="kpis"><div class="kpi"><b>5</b><span>逸脱関節数（正常帯を外れた関節の数／この1事例で5関節）</span></div><div class="kpi"><b>E009</b><span>対象種目（KIMOREの種目コード・1種目）</span></div><div class="kpi"><b>600</b><span>生成サンプル数（手本分布の推定に使用）</span></div></div>
 <section><h2>1. このデータは何か</h2>V1の健常密度モデル。高サプライズの患者サンプルを1例選び、その種目の健常分布を生成。</section>
 <section><h2>2. 何を・どう学習したか</h2>健常 <code>p(運動特徴 | 種目)</code> から K本サンプル＝<b>その種目の正常な手本</b>（ROMの中央値＋10–90%帯）を生成し、患者の実測ROMと重ねる。帯を外れた関節＝『要改善』。密度評価と生成が同一モデルなのはNFの独自点。</section>
-<section><h2>3. 結果</h2>高サプライズ患者の運動E009で、健常の手本から外れた関節＝<b>左肘, 右肘, 左膝, 右膝, 体幹</b>。サプライズ（総合の異常度）を、関節単位の<b>具体的な逸脱</b>に分解して提示できる。
+<section><h2>3. 結果</h2><b>（1患者・1種目のケーススタディ）</b>高サプライズ患者の運動E009で、健常の手本から外れた関節＝<b>左肘, 右肘, 左膝, 右膝, 体幹</b>。サプライズ（総合の異常度）を、関節単位の<b>具体的な逸脱</b>に分解して提示できる。
 <figure><img src="figures/v3_coaching.png" alt="緑=健常の手本ROM(帯)、赤=患者のROM。帯を外れた関節に『要改善』。"><figcaption>緑=健常の手本ROM(帯)、赤=患者のROM。帯を外れた関節に『要改善』。</figcaption></figure></section>
 <section><h2>4. 図の見方</h2>緑帯＝その種目で健常者が示す可動域の範囲。赤い点が緑帯より下＝可動域が狭い（動かせていない）、上＝過大。外れた関節が具体的な改善点。</section>
 <section><h2>5. 解釈と意味・使い道</h2><div class="interp"><b>示すこと</b>：NFは異常度(サプライズ)を出すだけでなく<b>『正常な手本』を生成</b>して、どの関節がどれだけ外れるかを説明できる。<br><b>なぜNFか</b>：拡散は生成が遅くGANは尤度なし。NFは検出と手本生成を一つのモデルで。<br><b>使い道</b>：在宅リハビリのフィードバック（『左膝の可動域が狭い』）、説明可能な運動評価。<br><b>正直な限界</b>：手本は特徴(ROM/std)空間の生成で、関節の生の軌跡復元ではない。</div></section>
